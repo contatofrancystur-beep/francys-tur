@@ -25,15 +25,15 @@ const CupomPopup = () => {
 
   if (!aberto || pathname.startsWith('/checkout')) return null;
 
-  const mensagem = `Olá! Vim pelo site e quero usar o cupom ${CUPOM}. Tenho interesse nos passeios da FrancysTur.`;
+  const mensagem = `Olá! Vim pelo site e quero usar o cupom ${CUPOM} (R$ 50 de desconto no Trem Maria Fumaça). Tenho interesse nos passeios da FrancysTur.`;
 
   return (
     <div className="cupom-overlay" role="dialog" aria-modal="true" aria-label="Cupom de desconto" onClick={fechar}>
       <div className="cupom-box" onClick={(e) => e.stopPropagation()}>
         <button className="cupom-close" onClick={fechar} aria-label="Fechar">×</button>
         <div className="cupom-selo">Cupom exclusivo</div>
-        <h2 className="cupom-titulo">Cupom de desconto para você</h2>
-        <p className="cupom-texto">Chame a gente no WhatsApp e informe o cupom para garantir seu desconto:</p>
+        <h2 className="cupom-titulo">R$ 50 de desconto no Trem Maria Fumaça</h2>
+        <p className="cupom-texto">Chame a gente no WhatsApp e informe o cupom. Válido somente para o passeio de Trem Maria Fumaça:</p>
         <div className="cupom-codigo">{CUPOM}</div>
         <a
           className="cupom-botao"
