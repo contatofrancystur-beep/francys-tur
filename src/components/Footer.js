@@ -1,4 +1,4 @@
-h// components/Footer.jsx 
+// components/Footer.jsx 
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { linkWhatsAppComGclid } from './utils/gclidWhatsApp';
@@ -232,7 +232,6 @@ const Footer = () => {
                         </a>
                       </div>
                         <p>Este site nao e afiliado aos parques e atracoes. Vendemos ingressos como revendedores autorizados.</p>
-            </div>
             </div>
             </div>
             </footer>
