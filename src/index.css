@@ -4883,3 +4883,26 @@ img[src*="default-product.jpg"] {
       width: 280px;
       height: 160px;
 }
+
+/* ===== Botão flutuante do WhatsApp (4x no computador, pílula no celular) ===== */
+.wpp-float{position:fixed;right:20px;bottom:20px;bottom:max(20px,env(safe-area-inset-bottom,0px));z-index:9998;width:224px;height:224px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 32px rgba(37,211,102,.5);text-decoration:none;color:#fff;animation:wppPulse 2.2s ease-in-out infinite;transition:transform .2s}
+.wpp-float:hover{transform:scale(1.05)}
+.wpp-float-icon{width:112px;height:112px}
+.wpp-float-text{display:none}
+@keyframes wppPulse{0%,100%{box-shadow:0 8px 32px rgba(37,211,102,.5),0 0 0 0 rgba(37,211,102,.5)}50%{box-shadow:0 8px 32px rgba(37,211,102,.5),0 0 0 22px rgba(37,211,102,0)}}
+@media (max-width:768px){
+  .wpp-float{width:auto;height:76px;border-radius:38px;padding:0 24px 0 16px;gap:10px;right:12px;left:auto;max-width:calc(100vw - 24px)}
+  .wpp-float-icon{width:46px;height:46px;flex:none}
+  .wpp-float-text{display:block;font-weight:800;font-size:1.05rem;line-height:1.1;font-family:inherit;white-space:nowrap}
+}
+
+/* ===== Popup do cupom 2027 (todas as visitas, uma vez por sessão) ===== */
+.cupom-overlay{position:fixed;inset:0;z-index:10000;background:rgba(13,31,60,.65);display:flex;align-items:center;justify-content:center;padding:16px}
+.cupom-box{position:relative;width:100%;max-width:400px;background:#fff;border-radius:16px;padding:28px 24px 20px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.4);border-top:6px solid #C9A227;font-family:inherit}
+.cupom-close{position:absolute;top:6px;right:10px;border:0;background:none;font-size:2rem;line-height:1;color:#666;cursor:pointer}
+.cupom-selo{display:inline-block;background:#0D1F3C;color:#E8C55B;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:5px 12px;border-radius:20px;margin-bottom:12px}
+.cupom-titulo{margin:0 0 8px;font-size:1.3rem;line-height:1.25;color:#0D1F3C}
+.cupom-texto{margin:0 0 12px;color:#444;font-size:.95rem}
+.cupom-codigo{font-size:2.6rem;font-weight:800;letter-spacing:.12em;color:#0D1F3C;background:#FBF3D5;border:2px dashed #C9A227;border-radius:12px;padding:8px 0;margin-bottom:16px}
+.cupom-botao{display:block;background:#25D366;color:#fff;font-weight:800;font-size:1.05rem;padding:16px 12px;border-radius:12px;text-decoration:none}
+.cupom-depois{margin-top:10px;border:0;background:none;color:#777;font-size:.85rem;cursor:pointer;text-decoration:underline}
