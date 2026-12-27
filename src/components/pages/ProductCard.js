@@ -62,63 +62,51 @@ const ProductCard = ({ produto }) => {
 
   return (
     <Link to={`/produto/${produto.id}`} className="product-card-link">
-      <div className="product-card">
-        <div className="product-image">
+      <div className="pc-card">
+        <div className="pc-image">
           <img src={produto.imagem} alt={produto.nome} loading="lazy" />
-          <div className="product-badge">{categoriaFormatada}</div>
         </div>
-        
-        <div className="product-content">
-          <div className="product-header">
-            <div className="location-badge">
-              <FontAwesomeIcon icon={faMapMarkerAlt} size="xs" />
-              <span>Gramado, RS</span>
-            </div>
-            
-            <div className="product-rating">
-              <FontAwesomeIcon icon={faStar} className="star-icon" />
-              <span>{produto.avaliacao || 4.8}</span>
-              <span className="review-count">({produto.reviews || 45})</span>
-            </div>
-          </div>
-          
-          <h3 className="product-title">{produto.nome}</h3>
-          
-          <div className="product-details">
-            <div className="product-duration">
+
+        <div className="pc-body">
+          <span className="pc-categoria">{categoriaFormatada}</span>
+          <h3 className="pc-title">{produto.nome}</h3>
+
+          <div className="pc-meta">
+            <span className="pc-meta-item">
               <FontAwesomeIcon icon={faClock} />
-              <span>{produto.duracao}</span>
-            </div>
+              {produto.duracao}
+            </span>
+            <span className="pc-meta-item">
+              <FontAwesomeIcon icon={faMapMarkerAlt} />
+              Gramado, RS
+            </span>
+            <span className="pc-meta-item">
+              <FontAwesomeIcon icon={faCalendarAlt} />
+              {getDiasDisponibilidade()}
+            </span>
           </div>
-          
-          {/* Dias de disponibilidade */}
-          <div className="product-days-availability">
-            <FontAwesomeIcon icon={faCalendarAlt} size="xs" />
-            <span>{getDiasDisponibilidade()}</span>
-          </div>
-          
-          {produto.faixaEtaria && (
-            <div className="age-range">
-              <span>{produto.faixaEtaria}</span>
-            </div>
-          )}
-          
+
           {temMultiplosPrecos() && (
-            <div className="multi-price-notice">
-              <span>Várias opções disponíveis</span>
-            </div>
+            <span className="pc-opcoes">Várias opções disponíveis</span>
           )}
-          
-          <div className="product-footer">
-            {/* Preço removido e substituído por mensagem de consulta */}
-            
-            <button 
-              className="add-to-cart-btn"
-              onClick={handleAddToCart}
-              title="Adicionar ao carrinho"
-            >
-              <FontAwesomeIcon icon={faCartPlus} />
-            </button>
+
+          <div className="pc-footer">
+            <div className="pc-valor">
+              <small>Valor sob consulta</small>
+              <strong>Consulte</strong>
+            </div>
+
+            <div className="pc-acoes">
+              <button
+                className="pc-cart"
+                onClick={handleAddToCart}
+                title="Adicionar ao carrinho"
+                aria-label="Adicionar ao carrinho"
+              >
+                <FontAwesomeIcon icon={faCartPlus} />
+              </button>
+              <span className="pc-detalhes">Ver detalhes</span>
+            </div>
           </div>
         </div>
       </div>
