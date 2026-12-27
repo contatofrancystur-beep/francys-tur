@@ -2,7 +2,8 @@ import React from 'react';
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
-import ChatFrancys from "./components/ChatFrancys";
+import WhatsAppFloat from "./components/WhatsAppFloat";
+import CupomPopup from "./components/CupomPopup";
 import { PesquisaProvider } from "./components/PesquisaContext";
 import { CartProvider } from "./components/CartContext";
 
@@ -37,8 +38,9 @@ function Layout() {
         </Routes>
       </main>
       <Footer />
-      {/* ✅ Chat IA Francys — aparece em todas as páginas */}
-      <ChatFrancys />
+      {/* Botão grande do WhatsApp (com GCLID) e popup do cupom */}
+      <WhatsAppFloat />
+      <CupomPopup />
     </div>
   );
 }
