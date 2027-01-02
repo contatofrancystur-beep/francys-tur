@@ -33,6 +33,7 @@ import {
 } from "@fortawesome/free-solid-svg-icons";
 import { todosProdutos } from "../data/products";
 import { useCart } from "../CartContext";
+import { adicionarRefGclid, registrarClique } from "../utils/gclidWhatsApp";
 
 const ProdutoDetalhePage = () => {
   const { id } = useParams();
@@ -366,7 +367,8 @@ const ProdutoDetalhePage = () => {
     mensagem += `Poderia me fornecer mais informações sobre preços e disponibilidade?`;
 
     if (gclid) {
-      mensagem += `\n[ref:${gclid}]`;
+      mensagem = adicionarRefGclid(mensagem) || `${mensagem}\n[ref:${gclid}]`;
+      registrarClique();
     }
     
     const numeroWhatsApp = "5554981279781";
